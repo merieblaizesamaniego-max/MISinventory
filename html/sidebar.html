@@ -1,0 +1,42 @@
+<!-- sidebar.html -->
+<aside>
+  <div class="brand">
+    <h1>NAAP MIS</h1>
+    <p>Inventory & Utilization System</p>
+  </div>
+
+  <nav>
+    <ul>
+      <li class="nav-item" data-page="dashboard">
+        <a href="dashboard.html">📊 Dashboard</a>
+      </li>
+
+      <li class="nav-item" data-page="property">
+        <a href="property.html">📦 Property</a>
+      </li>
+
+      <li class="nav-item" data-page="reports">
+        <a href="reports.html">📋 Reports</a>
+      </li>
+
+      <li class="nav-item" id="tab-user">
+        <button type="button" class="nav-parent" id="userToggleBtn" aria-expanded="false">
+          👥 User <span class="tree-arrow">▶</span>
+        </button>
+      </li>
+
+      <ul class="nav-group" id="user-tree">
+        <li data-page="users"><a href="users.html">◦ Personnel List</a></li>
+        <li data-page="user-log"><a href="user-log.html">◦ Activity Log</a></li>
+      </ul>
+
+      <li class="nav-item" data-page="scanner">
+        <a href="scanner.html">📷 QR Scanner</a>
+      </li>
+
+      <li class="nav-item logout-item">
+        <button type="button" class="nav-logout-btn" onclick="logout()">🚪 Logout</button>
+      </li>
+    </ul>
+  </nav>
+</aside>

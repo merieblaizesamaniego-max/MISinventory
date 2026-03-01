@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAAP MIS - QR Scanner</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+</head>
+<body>
+  <div id="sidebar-mount"></div>
+  <main>
+    <div class="header-bar">
+      <h2>QR Scanner Interface</h2>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="card">
+        <h3>Unit Information Scan</h3>
+        <div class="scanner-view">
+          <div style="font-size: 3rem; margin-bottom: 10px;">📷</div>
+          <p>Camera Active... Scan QR Code</p>
+          <button class="btn-gold" onclick="simulateScan()">Simulate Unit Scan</button>
+        </div>
+
+        <div id="scanInfo" style="display:none; margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+          <div style="display:flex; align-items:center; gap:15px; margin-bottom: 20px;">
+            <div class="qr-code-mock" style="width: 80px; height: 80px;">QR</div>
+            <div>
+              <h2 style="margin:0; color:var(--naap-blue)">Laptop - Dell</h2>
+              <span class="status-pill" style="background:#d4edda; color:#155724;">Condition: Serviceable</span>
+            </div>
+          </div>
+
+          <h3>Specifications</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><strong>Property No:</strong><br>NAAP-2026-001</div>
+            <div class="spec-item"><strong>Serial No:</strong><br>SN-XYZ-990</div>
+            <div class="spec-item"><strong>Last Activity Date:</strong><br>2026-02-04</div>
+            <div class="spec-item"><strong>Date Acquired:</strong><br>2026-01-10</div>
+          </div>
+
+          <div class="action-btns">
+            <button class="btn-primary" onclick="openActionModal('Deploy')">Deploy Unit</button>
+            <button class="btn-outline" onclick="openActionModal('Return')">Return Unit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="border-bottom: 2px solid var(--naap-blue); padding-bottom: 5px;">Movement History</h3>
+        <div id="historyPlaceholder" style="color:#aaa; text-align: center; padding-top: 50px;">
+          Scan a unit to view its movement history.
+        </div>
+        <div id="historyTable" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Processed By</th>
+                <th>Custodian/Location</th>
+                <th>Action</th>
+                <th>Condition at Transaction</th>
+              </tr>
+            </thead>
+            <tbody id="scanner-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Modal used by openActionModal() -->
+    <div id="scanActionModal" class="modal-overlay">
+      <div class="report-modal" style="width: 500px;">
+        <h2 id="modalActionTitle">Action</h2>
+        <div class="grid-form" style="grid-template-columns: 1fr;">
+          <div class="form-group" id="returnStatusGroup" style="display: none; margin-bottom: 15px;">
+            <label>Unit Condition Upon Return</label>
+            <select id="returnCondition" style="border: 2px solid var(--naap-gold);">
+              <option value="Serviceable">Working / Serviceable</option>
+              <option value="Fair">Fair (Needs Inspection)</option>
+              <option value="Poor">Poor (For Maintenance)</option>
+              <option value="Unserviceable">Not Working / Unserviceable</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="custodianLabel">Custodian / Receiver</label>
+            <input type="text" id="actionName" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <label>Location / Campus</label>
+            <input type="text" id="actionLocation" placeholder="Room/Office">
+          </div>
+          <div class="form-group">
+            <label>Purpose / Remarks</label>
+            <textarea placeholder="Reason for action..."></textarea>
+          </div>
+        </div>
+        <div class="action-btns" style="margin-top: 20px;">
+          <button class="btn-primary" onclick="confirmAction()">Confirm Action</button>
+          <button class="btn-outline" onclick="closeActionModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/sidebar-loader.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

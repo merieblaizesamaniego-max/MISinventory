@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAAP MIS - Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h1>NAAP MIS</h1>
+      <p>Inventory & Utilization System</p>
+    </div>
+    <nav>
+      <ul>
+        <li class="nav-item active" id="tab-dash"><a href="dashboard.html">📊 Dashboard</a></li>
+        <li class="nav-item" id="tab-prop"><a href="property.html">📦 Property</a></li>
+        <li class="nav-item" id="tab-repo"><a href="reports.html">📋 Reports</a></li>
+
+        <li id="tab-user" class="nav-item" onclick="toggleUserTree()">
+          👥 User <span class="tree-arrow">▶</span>
+        </li>
+        <ul class="nav-group" id="user-tree">
+          <li><a href="users.html">◦ Personnel List</a></li>
+          <li><a href="user-log.html">◦ Activity Log</a></li>
+        </ul>
+
+        <li class="nav-item" id="tab-scan"><a href="scanner.html">📷 QR Scanner</a></li>
+        <li class="nav-item logout-item" onclick="logout()">🚪 Logout</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="header-bar">
+      <h2>MIS Utilization Analytics</h2>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><h4>Total Units</h4><div class="value">1,284</div><small>+2% from last month</small></div>
+      <div class="kpi-card active-kpi"><h4>Currently Deployed</h4><div class="value">942</div><small>73% Utilization Rate</small></div>
+      <div class="kpi-card maintenance-kpi"><h4>Under Maintenance</h4><div class="value">18</div><small>Requires attention</small></div>
+      <div class="kpi-card"><h4>Available Stock</h4><div class="value">324</div><small>Ready to issue</small></div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="chart-container">
+        <h3>Unit Deployment Trends</h3>
+        <p style="color: #666; font-size: 0.9rem;">Deployment activity across all campuses</p>
+        <div class="chart-placeholder" id="main-trend-chart">
+          <div class="dummy-bar" style="height: 40%"></div>
+          <div class="dummy-bar" style="height: 65%"></div>
+          <div class="dummy-bar gold" style="height: 50%"></div>
+          <div class="dummy-bar" style="height: 85%"></div>
+          <div class="dummy-bar" style="height: 60%"></div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="dot blue"></span> Main Campus</div>
+          <div class="legend-item"><span class="dot gold"></span> Satellite Campus</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h3>Maintenance Tracking</h3>
+        <ul class="maintenance-list">
+          <li class="maintenance-item"><span>Laptop - Dell (SN: 445J)</span><span class="status-pill status-urgent">Urgent</span></li>
+          <li class="maintenance-item"><span>Cisco Router (SN: 9002)</span><span class="status-pill status-under-maintenance">Pending</span></li>
+        </ul>
+        <div class="donut-mock"></div>
+        <div class="chart-legend">
+          <div class="legend-item"><span class="dot blue"></span> Fixed</div>
+          <div class="legend-item"><span class="dot gold"></span> Repairing</div>
+          <div class="legend-item"><span class="dot gray"></span> Pending</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analytics-row-3">
+      <div class="small-chart-box">
+        <h4 style="margin:0; color:var(--naap-blue)">Campus Utilization</h4>
+        <div style="text-align:left; margin-top:15px;">
+          <label style="font-size:11px;">Main Campus</label>
+          <div class="progress-bar-container"><div class="progress-fill" id="progress-main" style="width: 85%;"></div></div>
+          <label style="font-size:11px;">Satellite Campus</label>
+          <div class="progress-bar-container"><div class="progress-fill" id="progress-sat" style="width: 42%; background:var(--naap-gold)"></div></div>
+        </div>
+        <div class="chart-legend" style="margin-top:10px;">
+          <div class="legend-item" style="font-size:10px;"><span class="dot blue"></span> Main</div>
+          <div class="legend-item" style="font-size:10px;"><span class="dot gold"></span> Satellite</div>
+        </div>
+      </div>
+
+      <div class="small-chart-box">
+        <h4 style="margin:0; color:var(--naap-blue)">Condition Health</h4>
+        <div class="donut-mock" id="condition-chart" style="background: conic-gradient(#2ecc71 0% 80%, #f1c40f 80% 95%, #e74c3c 95% 100%);"></div>
+        <div class="chart-legend">
+          <div class="legend-item" style="font-size:10px;"><span class="dot green"></span> Good</div>
+          <div class="legend-item" style="font-size:10px;"><span class="dot yellow"></span> Fair</div>
+          <div class="legend-item" style="font-size:10px;"><span class="dot red"></span> Poor</div>
+        </div>
+      </div>
+
+      <div class="small-chart-box">
+        <h4 style="margin:0; color:var(--naap-blue)">Category Distribution</h4>
+        <div style="text-align:left; margin-top:15px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Laptops</span><strong>45%</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Networking</span><strong>30%</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Projectors</span><strong>15%</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Others</span><strong>10%</strong></div>
+        </div>
+        <p style="font-size: 10px; color: #888; margin-top: 10px;">Relative distribution by asset count</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/sidebar-loader.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

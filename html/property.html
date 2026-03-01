@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAAP MIS - Property</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+</head>
+<body>
+  <div id="sidebar-mount"></div>
+  <main>
+    <div class="header-bar">
+      <h2>Property Management</h2>
+    </div>
+
+    <div class="card">
+      <h3>Property Lookup</h3>
+
+      <div style="margin-bottom: 20px; display: flex; gap: 20px; background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #eee;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size: 0.85rem; font-weight: bold; color: var(--naap-blue);">
+          <input type="radio" name="searchType" value="hardware" checked onclick="toggleSearchFilters('hardware')"> Hardware
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size: 0.85rem; font-weight: bold; color: var(--naap-blue);">
+          <input type="radio" name="searchType" value="software" onclick="toggleSearchFilters('software')"> Software
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size: 0.85rem; font-weight: bold; color: var(--naap-blue);">
+          <input type="radio" name="searchType" value="consumables" onclick="toggleSearchFilters('consumables')"> Consumables
+        </label>
+      </div>
+
+      <div style="display:flex; gap:15px; align-items:flex-end; flex-wrap: wrap; margin-bottom: 20px;">
+        <div class="form-group" style="flex: 2; min-width: 250px;">
+          <label>Search Property No. / Serial / Description</label>
+          <input type="text" id="manualSearchInput" placeholder="Enter criteria...">
+        </div>
+
+        <div id="search-filters-hardware" class="search-filter-panel" style="display: flex; gap: 10px; flex: 2;">
+          <div class="form-group" style="flex: 1;">
+            <label>Category</label>
+            <select id="filter-hw-category">
+              <option value="all">All Categories</option>
+              <option value="Laptop">Laptops</option>
+              <option value="Monitor">Monitors</option>
+              <option value="Networking">Networking</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Condition</label>
+            <select id="filter-hw-status">
+              <option value="all">All Condition</option>
+              <option value="Serviceable">Serviceable</option>
+              <option value="Under Maintenance">Under Maintenance</option>
+              <option value="Unserviceable">Unserviceable</option>
+              <option value="Missing">Missing</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="search-filters-software" class="search-filter-panel" style="display: none; gap: 10px; flex: 2;">
+          <div class="form-group" style="flex: 1;">
+            <label>License Status</label>
+            <select id="filter-sw-status">
+              <option value="all">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="search-filters-consumables" class="search-filter-panel" style="display: none; gap: 10px; flex: 2;">
+          <div class="form-group" style="flex: 1;">
+            <label>Stock Level</label>
+            <select id="filter-con-stock">
+              <option value="all">All Levels</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="performSearch()">Search & Filter</button>
+      </div>
+
+      <div id="search-results-table" style="display: block;">
+        <table>
+          <thead id="search-results-head">
+            <tr>
+              <th>Prop No.</th>
+              <th>Description</th>
+              <th>Serial No.</th>
+              <th>Condition</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="search-results-body"></tbody>
+        </table>
+        <div id="no-search-msg" style="text-align: center; padding: 20px; color: #aaa; font-size: 0.85rem;">
+          Enter criteria to view results.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Register New Property</h3>
+
+      <div style="margin-bottom: 25px; display: flex; gap: 20px; background: #f8f9fa; padding: 15px; border-radius: 8px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="radio" name="assetType" value="hardware" checked onclick="toggleRegForm('hardware')"> Hardware
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="radio" name="assetType" value="software" onclick="toggleRegForm('software')"> Software
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="radio" name="assetType" value="consumables" onclick="toggleRegForm('consumables')"> Consumables
+        </label>
+      </div>
+
+      <form class="grid-form reg-section" id="form-hardware">
+        <div class="form-group">
+          <label>Property Number</label>
+          <input type="text" id="p_num" placeholder="NAAP-2026-XXXX">
+        </div>
+        <div class="form-group"><label>Serial Number</label><input type="text"></div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="hw-category">
+            <option value="" disabled selected>Select Category</option>
+            <option value="Laptop">Laptops</option>
+            <option value="Monitor">Monitors</option>
+            <option value="CPU">CPU / System Units</option>
+            <option value="Networking">Networking Gear (Routers/Switches)</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Mouse">Mouse</option>
+            <option value="Projector">Projector</option>
+            <option value="Printer">Printer / Scanner</option>
+            <option value="UPS">UPS / Power Supply</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Description / Brand</label><input type="text"></div>
+        <div class="form-group"><label>Date Acquired</label><input type="date"></div>
+        <div class="form-group"><label>Date Issued</label><input type="date"></div>
+        <div class="form-group"><label>Acquisition Cost</label><input type="number"></div>
+        <div class="form-group"><label>Unit</label><input type="text"></div>
+        <div class="form-group"><label>Quantity</label><input type="number" value="1"></div>
+        <div class="form-group">
+          <label>Condition</label>
+          <select id="hw-condition">
+            <option value="Serviceable">Serviceable</option>
+            <option value="Under Maintenance">Under Maintenance</option>
+            <option value="Unserviceable">Unserviceable</option>
+            <option value="Missing">Missing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Campus</label>
+          <select id="hw-campus">
+            <option value="VAB">VAB (Villamor Air Base)</option>
+            <option value="BAB">BAB (Basa Air Base)</option>
+            <option value="FAB">FAB (Fernando Air Base)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Building / Office</label>
+          <select id="hw-building">
+            <option value="A">Building A</option>
+            <option value="B">Building B</option>
+            <option value="Registrar">Registrar</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Guidance">Guidance</option>
+            <option value="ICS">ICS (Institute of Computer Studies)</option>
+            <option value="INET">INET</option>
+            <option value="ILAS">ILAS</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Specific Room</label><input type="text" placeholder="e.g. Lab 1"></div>
+      </form>
+
+      <form class="grid-form reg-section" id="form-software" style="display:none;">
+        <div class="form-group"><label>Software Description</label><input type="text" placeholder="e.g. Adobe Creative Cloud"></div>
+        <div class="form-group"><label>Software Version</label><input type="text" placeholder="v2026.1"></div>
+        <div class="form-group"><label>Serial / License Key</label><input type="text"></div>
+        <div class="form-group"><label>Date Acquired</label><input type="date"></div>
+        <div class="form-group"><label>Date Issued</label><input type="date"></div>
+        <div class="form-group"><label>Software Expiry</label><input type="date"></div>
+        <div class="form-group"><label>Acquisition Cost</label><input type="number"></div>
+        <div class="form-group"><label>Campus</label><select><option>Main Campus</option><option>Satellite Campus</option></select></div>
+      </form>
+
+      <form class="grid-form reg-section" id="form-consumables" style="display:none;">
+        <div class="form-group"><label>Item Name</label><input type="text" placeholder="e.g. Thermal Paste"></div>
+        <div class="form-group"><label>Category</label><input type="text" placeholder="Cooling, Stationery, etc."></div>
+        <div class="form-group"><label>Date Acquired</label><input type="date"></div>
+        <div class="form-group"><label>Acquisition Cost</label><input type="number"></div>
+        <div class="form-group"><label>Unit</label><input type="text" placeholder="pcs, tubes, rolls"></div>
+        <div class="form-group"><label>Quantity</label><input type="number"></div>
+        <div class="form-group"><label>Expiry Date</label><input type="date"></div>
+        <div class="form-group"><label>Campus</label><select><option>Main Campus</option><option>Satellite Campus</option></select></div>
+      </form>
+
+      <div style="margin-top:20px;">
+        <button class="btn-primary" onclick="generateQR()">Register & Generate QR</button>
+      </div>
+    </div>
+
+    <!-- QR Modal used by generateQR() -->
+    <div id="qrModal" class="modal-overlay">
+      <div class="report-modal" style="width: 400px; text-align: center;">
+        <div style="text-align: right; margin-top: -20px;">
+          <button onclick="closeQRModal()" style="background: none; border: none; font-size: 2rem; cursor: pointer; color: #999;">&times;</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+          <div class="qr-code-mock" id="modalQrCanvas" style="width: 200px; height: 200px; font-size: 1.2rem;">QR CODE</div>
+          <div>
+            <h2 style="margin:0; color:var(--naap-blue)" id="modalQrTitle">PROPERTY ID</h2>
+            <p style="font-size:0.9rem; color:#666; margin-top: 10px;">
+              Property registered successfully.<br>
+              You can now download the QR code for labeling.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 10px; width: 100%;">
+            <button class="btn-primary" style="flex:1" onclick="downloadQR()">Download/Print QR</button>
+            <button class="btn-outline" style="flex:1" onclick="closeQRModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/sidebar-loader.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

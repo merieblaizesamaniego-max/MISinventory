@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAAP MIS - Inventory & Analytics</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet'>
+</head>
+<body>
+    <div id="login-page">
+        <div class="login-card">
+            <div><img src="labtrack logo.png" style="width:20vh; height:20vh;"/></div>
+            <h2>Management Information System</h2>
+            <p>National Aviation Academy of the Philippines</p>
+            
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Staff ID</label>
+                    <input type="text" id="login-id" placeholder="MIS-2026-XXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="login-lastname" placeholder="Enter Last Name" required>
+                </div>
+                <button type="submit" class="btn-login">Log In</button>
+            </form>
+            <div style="margin-top: 20px; font-size: 0.7rem; color: #999;">
+                Authorized Personnel Only
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

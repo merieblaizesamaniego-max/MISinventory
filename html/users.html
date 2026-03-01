@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAAP MIS - Personnel List</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+</head>
+<body>
+  <div id="sidebar-mount"></div>
+  <main>
+    <div class="header-bar">
+      <h2>Personnel Management</h2>
+    </div>
+
+    <div class="card">
+      <h3>Registered Personnel</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Staff ID</th>
+            <th>Full Name</th>
+            <th>Role</th>
+            <th>Campus</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="staff-id-cell">MIS-2026-001</td>
+            <td>Juan Dela Cruz</td>
+            <td>Admin</td>
+            <td>Main Campus</td>
+            <td><span class="status-pill" style="background:#d4edda; color:#155724;">Active</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Add New Staff</h3>
+      <form class="grid-form" id="staffForm">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="staff-fname" placeholder="e.g. Juan">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="staff-lname" placeholder="e.g. Dela Cruz">
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="staff-role">
+            <option value="Admin">Admin</option>
+            <option value="Head">Department Head</option>
+            <option value="Technical Staff">Technical Staff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Campus Assignment</label>
+          <select id="staff-campus">
+            <option value="Main Campus">Main Campus</option>
+            <option value="Satellite Campus">Satellite Campus</option>
+          </select>
+        </div>
+      </form>
+      <div style="margin-top:20px;">
+        <button class="btn-primary" onclick="addNewStaffMember()">Add Staff Account</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/sidebar-loader.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
